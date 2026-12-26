@@ -1,14 +1,47 @@
 <p align="center">
-  <img src="https://github.com/royben/Resonance/blob/main/visuals/Logo.png?raw=true" />    
+  <img alt="Resonance" src="https://github.com/royben/Resonance/blob/main/visuals/Logo.png?raw=true" />
 </p>
 
-# Resonance <img width="20" height="20" src="https://github.com/royben/Resonance/blob/main/visuals/icon.png?raw=true" /> [![Build Status](https://dev.azure.com/Sirilix/Resonance/_apis/build/status/Resonance%20Release%202.0?branchName=main)](https://dev.azure.com/Sirilix/Resonance/_build/latest?definitionId=6&branchName=main) ![Issues](https://img.shields.io/github/issues/royben/Resonance.svg) ![Azure DevOps tests](https://img.shields.io/azure-devops/tests/Sirilix/Resonance/6) ![Nuget](https://img.shields.io/nuget/dt/Resonance) ![GitHub](https://img.shields.io/github/license/royben/Resonance)
+# Resonance – C# messaging, RPC and IPC for .NET
 
-Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods.
-This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.
+[![Build Status](https://dev.azure.com/Sirilix/Resonance/_apis/build/status/Resonance%20Release%202.0?branchName=main)](https://dev.azure.com/Sirilix/Resonance/_build/latest?definitionId=6&branchName=main) ![Issues](https://img.shields.io/github/issues/royben/Resonance.svg) ![Azure DevOps tests](https://img.shields.io/azure-devops/tests/Sirilix/Resonance/6) ![Nuget](https://img.shields.io/nuget/dt/Resonance) ![GitHub](https://img.shields.io/github/license/royben/Resonance)
 
-<br/>
-<br/>
+Resonance is an open-source C# communication library for .NET 9. Send typed requests, stream responses or call remote methods (RPC) over TCP and UDP. For inter-process communication (IPC) on one machine, use named pipes or shared memory.
+
+[Documentation](https://royben.github.io/Resonance/) · [TCP client and server](https://royben.github.io/Resonance/tcp-client-server/) · [Named pipes](https://royben.github.io/Resonance/named-pipes/) · [RPC](https://royben.github.io/Resonance/rpc/) · [All packages](https://royben.github.io/Resonance/packages/)
+
+## Try a request and response
+
+In a .NET 9 console project, install the core package and replace `Program.cs` with the example below. Both endpoints run in memory, so you can try it without opening a network port.
+
+```sh
+dotnet add package Resonance
+```
+
+```csharp
+using Resonance;
+using Resonance.Adapters.InMemory;
+
+using var client = new ResonanceTransporter(new InMemoryAdapter("demo"));
+using var server = new ResonanceTransporter(new InMemoryAdapter("demo"));
+
+server.RegisterRequestHandler<Add, Sum>(q => new Sum(q.A + q.B));
+
+await server.ConnectAsync();
+await client.ConnectAsync();
+
+var reply = await client.SendRequestAsync<Add, Sum>(new Add(19, 23));
+Console.WriteLine(reply.Value); // 42
+
+public record Add(int A, int B);
+public record Sum(int Value);
+```
+
+Run `dotnet run`. The client sends two numbers and prints the server’s reply, `42`. [See the complete setup](https://royben.github.io/Resonance/getting-started/).
+
+Use the default JSON configuration only with trusted peers.
+
+## NuGet packages
 
 | Module | Nuget | Description | Frameworks
 |:---------------------------------------------|:----------|:--------|:--------|

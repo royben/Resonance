@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>$(ResonanceTfm)</TargetFramework>
     <IsPackable>true</IsPackable>
-    <Description>USB Adapter for Resonance.
-
-Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods. This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.</Description>
+    <Description>Exchange typed messages over USB serial ports in .NET. Configure the port and baud rate with the Resonance transporter builder.</Description>
+    <PackageTags>dotnet;csharp;usb;serial;serialport;com-port;messaging</PackageTags>
+    <PackageProjectUrl>https://royben.github.io/Resonance/usb-serial/</PackageProjectUrl>
   </PropertyGroup>
 
   <ItemGroup>

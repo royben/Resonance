@@ -38,21 +38,20 @@
   <PropertyGroup>
     <!--
       Local default only - the pipeline overrides this with -p:Version.
-      Latest published on nuget.org is 1.8.0; 2.0.0 reflects the breaking changes
+      Version 2.0.0 introduced breaking changes
       (.NET Framework, .NET Standard 2.0 and legacy ASP.NET SignalR support removed).
     -->
     <Version>2.0.0</Version>
     <Authors>Roy Ben Shabat</Authors>
     <Company>Roy Ben Shabat</Company>
     <Copyright>Copyright © Roy Ben Shabat</Copyright>
-    <PackageProjectUrl>https://github.com/royben/Resonance</PackageProjectUrl>
+    <PackageProjectUrl>https://royben.github.io/Resonance/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/royben/Resonance</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>NUGET.md</PackageReadmeFile>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <PackageTags>Communication;RealTime;Network;TCP;UDP;NamedPipes;USB;WebRTC;SignalR;Bluetooth</PackageTags>
   </PropertyGroup>
 
 </Project>

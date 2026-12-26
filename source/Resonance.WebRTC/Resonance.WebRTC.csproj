@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>$(ResonanceTfm)</TargetFramework>
     <IsPackable>true</IsPackable>
-    <Description>WebRTC Adapter for Resonance.
-
-Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods. This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.</Description>
+    <Description>Build peer-to-peer WebRTC data channels in C# with Resonance. Use a separate signaling transporter to negotiate connections.</Description>
+    <PackageTags>dotnet;csharp;webrtc;p2p;datachannel;signaling;ice</PackageTags>
+    <PackageProjectUrl>https://royben.github.io/Resonance/webrtc/</PackageProjectUrl>
   </PropertyGroup>
 
   <!-- Reference implementation kept in the repo but not compiled. -->

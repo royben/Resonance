@@ -3,7 +3,8 @@
   <PropertyGroup>
     <TargetFramework>$(ResonanceTfm)</TargetFramework>
     <IsPackable>true</IsPackable>
-    <Description>Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods. This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.</Description>
+    <Description>Typed requests, replies, message streams and RPC for C# and .NET. Includes TCP, UDP, named pipes, shared memory and in-memory adapters.</Description>
+    <PackageTags>dotnet;csharp;rpc;ipc;tcp;udp;named-pipes;shared-memory;networking;messaging;real-time</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

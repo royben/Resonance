@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>$(ResonanceTfm)</TargetFramework>
     <IsPackable>true</IsPackable>
-    <Description>MessagePack Encoder &amp; Decoder for Resonance.
-
-Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods. This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.</Description>
+    <Description>Serialize typed Resonance messages with the MessagePack binary format for C# and .NET applications.</Description>
+    <PackageTags>dotnet;csharp;messagepack;serialization;binary;messaging</PackageTags>
+    <PackageProjectUrl>https://royben.github.io/Resonance/serialization/</PackageProjectUrl>
   </PropertyGroup>
 
   <ItemGroup>

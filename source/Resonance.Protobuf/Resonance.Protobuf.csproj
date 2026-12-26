@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>$(ResonanceTfm)</TargetFramework>
     <IsPackable>true</IsPackable>
-    <Description>Protobuf Encoder &amp; Decoder for Resonance.
-
-Resonance is a high-performance real-time C# communication library with built-in support for several different transcoding and delivery methods. This library provides an intuitive API for asynchronous communication between machines and devices by exposing a set of easy to use, pluggable components.</Description>
+    <Description>Encode and decode Resonance messages using Protocol Buffers in .NET. Configure message type headers for shared C# contracts.</Description>
+    <PackageTags>dotnet;csharp;protobuf;protocol-buffers;serialization;messaging</PackageTags>
+    <PackageProjectUrl>https://royben.github.io/Resonance/serialization/</PackageProjectUrl>
   </PropertyGroup>
 
   <ItemGroup>
