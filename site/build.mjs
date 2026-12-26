@@ -94,3 +94,4 @@ copyFileSync('../visuals/icon.png',out+'icon.png');
 copyFileSync('../visuals/Logo_social.png',out+'social.png');
 write(out+'.nojekyll','');
 console.log('Built '+search.length+' documentation pages.');
+write(out+'sitemap.txt',search.map(p=>new URL(p.href,base).href).join('\n')+'\n');
