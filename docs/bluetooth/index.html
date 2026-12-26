@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Bluetooth communication in C# | Resonance</title><meta name="description" content="Connect a Bluetooth serial client to a compatible service. Follow the Resonance example for a .NET MAUI Android client and a Windows desktop server.">
+<link rel="canonical" href="https://royben.github.io/Resonance/bluetooth/"><link rel="icon" href="/Resonance/icon.png">
+<meta property="og:title" content="Bluetooth communication in C# | Resonance"><meta property="og:type" content="article">
+<meta property="og:description" content="Connect a Bluetooth serial client to a compatible service. Follow the Resonance example for a .NET MAUI Android client and a Windows desktop server."><meta property="og:url" content="https://royben.github.io/Resonance/bluetooth/">
+<meta property="og:image" content="https://royben.github.io/Resonance/social.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Bluetooth communication in C#","description":"Connect a Bluetooth serial client to a compatible service. Follow the Resonance example for a .NET MAUI Android client and a Windows desktop server.","url":"https://royben.github.io/Resonance/bluetooth/","isPartOf":{"@type":"WebSite","name":"Resonance","url":"https://royben.github.io/Resonance/"}}</script>
+<link rel="stylesheet" href="/Resonance/style.css"><script defer src="/Resonance/app.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="top"><a class="brand" href="/Resonance/"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 29V12H21a5 5 0 0 1 0 10H15m6 0 5 7" fill="none" stroke="var(--red)" stroke-width="3.5"/></svg>Resonance</a>
+<span class="version">v2.0.1</span>
+<button id="find" aria-label="Search documentation"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a class="git" href="https://github.com/royben/Resonance">GitHub ↗</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<div class="layout"><nav id="nav" aria-label="Documentation"><h2>Start here</h2><a  href="/Resonance/">Overview</a><a  href="/Resonance/getting-started/">Quickstart</a><h2>Network &amp; IPC</h2><a  href="/Resonance/tcp-client-server/">TCP client & server</a><a  href="/Resonance/udp-messaging/">UDP messaging</a><a  href="/Resonance/named-pipes/">Named pipes</a><a  href="/Resonance/shared-memory/">Shared memory</a><h2>Services &amp; devices</h2><a  href="/Resonance/rpc/">RPC interfaces</a><a  href="/Resonance/signalr/">SignalR</a><a  href="/Resonance/webrtc/">WebRTC</a><a aria-current="page" href="/Resonance/bluetooth/">Bluetooth</a><a  href="/Resonance/usb-serial/">USB serial</a><h2>Reference</h2><a  href="/Resonance/serialization/">Codecs & compression</a><a  href="/Resonance/packages/">NuGet packages</a></nav>
+<main id="content"><div class="eyebrow">Documentation &nbsp; / &nbsp; Bluetooth</div>
+<h1>Bluetooth communication in C#</h1><p class="lead">Connect a Bluetooth serial client to a compatible service. Follow the Resonance example for a .NET MAUI Android client and a Windows desktop server.</p>
+<h2 id="setup">Set up the project</h2><p>Use a device exposing the Bluetooth Serial Port Profile. A BLE-only GATT peripheral uses a different communication model. Enable Bluetooth, grant the required discovery and connection permissions and start the service on the other device.</p><div class="code"><div><span>Terminal</span><button class="copy" type="button" aria-label="Copy Terminal">Copy</button></div><pre><code>dotnet new classlib -n ResonanceDemo -f net9.0
+cd ResonanceDemo
+dotnet add package Resonance.Bluetooth --version 2.0.1</code></pre></div>
+<h2 id="example">Configure the transporter</h2>
+<p>Replace Class1.cs with this factory and run <code>dotnet build</code>. The factory configures a transporter. Your application supplies the connection details and starts it.</p>
+<div class="code"><div><span>Class1.cs</span><button class="copy" type="button" aria-label="Copy Class1.cs">Copy</button></div><pre><code><span class="hljs-keyword">using</span> Resonance;
+<span class="hljs-keyword">using</span> Resonance.Adapters.Bluetooth;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title">BluetoothPeer</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> IResonanceTransporter <span class="hljs-title">Create</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> deviceAddress</span>)</span> =&gt;
+        ResonanceTransporter.Builder.Create()
+            .WithBluetoothAdapter()
+            .WithAddress(deviceAddress)
+            .WithJsonTranscoding()
+            .Build();
+}</code></pre></div>
+
+<h2 id="how">How it works</h2><p>Obtain the remote address from discovery, pass it to BluetoothPeer.Create and await ConnectAsync on the returned transporter. The address-only adapter uses the serial port service. Register matching handlers before sending the first message.</p>
+<h2 id="check">Troubleshooting</h2><p>If discovery works but connecting fails, verify the service profile and pairing state. Confirm that the application has the required platform permissions. The linked sample separates the common messages, desktop server and mobile client.</p>
+<p class="note">Use trusted peers only. Read the <a href="/Resonance/#trust">connection safety notes</a> before moving beyond a local test.</p>
+<div class="more"><a href="https://github.com/royben/Resonance/blob/main/site/examples/bluetooth.cs">View source ↗</a><a href="https://github.com/royben/Resonance/tree/main/source/Examples/Bluetooth">Full Bluetooth project ↗</a></div>
+<a class="next" href="/Resonance/usb-serial/">Next &nbsp; · &nbsp; USB serial →</a>
+<footer><a href="https://github.com/royben/Resonance/issues">Report an issue ↗</a><a href="https://github.com/royben/Resonance/blob/main/LICENSE">MIT license</a></footer></main>
+<aside><h2>On this page</h2><a href="#setup">Setup</a><a href="#example">C# example</a><a href="#how">How it works</a><a href="#check">Troubleshooting</a></aside></div>
+<dialog aria-label="Search documentation"><div class="searchbox"><input aria-label="Search" placeholder="Search guides, APIs and packages…" type="search"><button id="close">Esc</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

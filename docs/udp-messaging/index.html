@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Send a UDP message in C# | Resonance</title><meta name="description" content="Send a sensor reading between two local UDP endpoints and wait for the receiving handler. Use this pattern when a newer measurement can replace a lost one.">
+<link rel="canonical" href="https://royben.github.io/Resonance/udp-messaging/"><link rel="icon" href="/Resonance/icon.png">
+<meta property="og:title" content="Send a UDP message in C# | Resonance"><meta property="og:type" content="article">
+<meta property="og:description" content="Send a sensor reading between two local UDP endpoints and wait for the receiving handler. Use this pattern when a newer measurement can replace a lost one."><meta property="og:url" content="https://royben.github.io/Resonance/udp-messaging/">
+<meta property="og:image" content="https://royben.github.io/Resonance/social.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Send a UDP message in C#","description":"Send a sensor reading between two local UDP endpoints and wait for the receiving handler. Use this pattern when a newer measurement can replace a lost one.","url":"https://royben.github.io/Resonance/udp-messaging/","isPartOf":{"@type":"WebSite","name":"Resonance","url":"https://royben.github.io/Resonance/"}}</script>
+<link rel="stylesheet" href="/Resonance/style.css"><script defer src="/Resonance/app.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="top"><a class="brand" href="/Resonance/"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 29V12H21a5 5 0 0 1 0 10H15m6 0 5 7" fill="none" stroke="var(--red)" stroke-width="3.5"/></svg>Resonance</a>
+<span class="version">v2.0.1</span>
+<button id="find" aria-label="Search documentation"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a class="git" href="https://github.com/royben/Resonance">GitHub ↗</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<div class="layout"><nav id="nav" aria-label="Documentation"><h2>Start here</h2><a  href="/Resonance/">Overview</a><a  href="/Resonance/getting-started/">Quickstart</a><h2>Network &amp; IPC</h2><a  href="/Resonance/tcp-client-server/">TCP client & server</a><a aria-current="page" href="/Resonance/udp-messaging/">UDP messaging</a><a  href="/Resonance/named-pipes/">Named pipes</a><a  href="/Resonance/shared-memory/">Shared memory</a><h2>Services &amp; devices</h2><a  href="/Resonance/rpc/">RPC interfaces</a><a  href="/Resonance/signalr/">SignalR</a><a  href="/Resonance/webrtc/">WebRTC</a><a  href="/Resonance/bluetooth/">Bluetooth</a><a  href="/Resonance/usb-serial/">USB serial</a><h2>Reference</h2><a  href="/Resonance/serialization/">Codecs & compression</a><a  href="/Resonance/packages/">NuGet packages</a></nav>
+<main id="content"><div class="eyebrow">Documentation &nbsp; / &nbsp; UDP messaging</div>
+<h1>Send a UDP message in C#</h1><p class="lead">Send a sensor reading between two local UDP endpoints and wait for the receiving handler. Use this pattern when a newer measurement can replace a lost one.</p>
+<h2 id="setup">Set up the project</h2><p>Choose two unused local UDP ports. Each adapter takes its own endpoint first and the remote endpoint second. Reverse the order for the receiver. The example uses loopback addresses and sends a single datagram.</p><div class="code"><div><span>Terminal</span><button class="copy" type="button" aria-label="Copy Terminal">Copy</button></div><pre><code>dotnet new console -n ResonanceDemo -f net9.0
+cd ResonanceDemo
+dotnet add package Resonance --version 2.0.1</code></pre></div>
+<h2 id="example">Run the example</h2>
+<p>Replace Program.cs with this complete example.</p>
+<div class="code"><div><span>Program.cs</span><button class="copy" type="button" aria-label="Copy Program.cs">Copy</button></div><pre><code><span class="hljs-keyword">using</span> System.Net;
+<span class="hljs-keyword">using</span> Resonance;
+<span class="hljs-keyword">using</span> Resonance.Adapters.Udp;
+
+<span class="hljs-keyword">var</span> a = <span class="hljs-keyword">new</span> IPEndPoint(IPAddress.Loopback, <span class="hljs-number">15991</span>);
+<span class="hljs-keyword">var</span> b = <span class="hljs-keyword">new</span> IPEndPoint(IPAddress.Loopback, <span class="hljs-number">15992</span>);
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">var</span> sender = <span class="hljs-keyword">new</span> ResonanceTransporter(<span class="hljs-keyword">new</span> UdpAdapter(a, b));
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">var</span> receiver = <span class="hljs-keyword">new</span> ResonanceTransporter(<span class="hljs-keyword">new</span> UdpAdapter(b, a));
+<span class="hljs-keyword">var</span> received = <span class="hljs-keyword">new</span> TaskCompletionSource&lt;<span class="hljs-built_in">int</span>&gt;(
+    TaskCreationOptions.RunContinuationsAsynchronously);
+receiver.RegisterMessageHandler&lt;Reading&gt;(r =&gt; { received.TrySetResult(r.Object.Value); });
+<span class="hljs-keyword">await</span> receiver.ConnectAsync();
+<span class="hljs-keyword">await</span> sender.ConnectAsync();
+<span class="hljs-keyword">await</span> sender.SendAsync(<span class="hljs-keyword">new</span> Reading(<span class="hljs-number">23</span>));
+Console.WriteLine(<span class="hljs-keyword">await</span> received.Task.WaitAsync(TimeSpan.FromSeconds(<span class="hljs-number">5</span>))); <span class="hljs-comment">// 23</span>
+
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">record</span> <span class="hljs-title">Reading</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> Value</span>)</span>;</code></pre></div>
+<div class="code"><div><span>Terminal</span><button class="copy" type="button" aria-label="Copy Terminal">Copy</button></div><pre><code>dotnet run</code></pre></div><p>Expected output: <code>23</code></p>
+<h2 id="how">How it works</h2><p>A message handler receives a ResonanceMessage wrapper. Read its Object property to get the typed Reading. The completion source lets the console wait for delivery during the test. It is local to this process and does not turn UDP into a reliable transport.</p>
+<h2 id="check">Troubleshooting</h2><p>If the wait expires, check both port numbers and start the receiving endpoint before sending. For operations that require a confirmed outcome, use a request with a timeout and design retries so the same operation can safely run twice.</p>
+<p class="note">Use trusted peers only. Read the <a href="/Resonance/#trust">connection safety notes</a> before moving beyond a local test.</p>
+<div class="more"><a href="https://github.com/royben/Resonance/blob/main/site/examples/udp.cs">View source ↗</a><a href="https://github.com/royben/Resonance/tree/main/source/Examples/UDP_Broadcast">Full UDP messaging project ↗</a></div>
+<a class="next" href="/Resonance/named-pipes/">Next &nbsp; · &nbsp; Named pipes →</a>
+<footer><a href="https://github.com/royben/Resonance/issues">Report an issue ↗</a><a href="https://github.com/royben/Resonance/blob/main/LICENSE">MIT license</a></footer></main>
+<aside><h2>On this page</h2><a href="#setup">Setup</a><a href="#example">C# example</a><a href="#how">How it works</a><a href="#check">Troubleshooting</a></aside></div>
+<dialog aria-label="Search documentation"><div class="searchbox"><input aria-label="Search" placeholder="Search guides, APIs and packages…" type="search"><button id="close">Esc</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

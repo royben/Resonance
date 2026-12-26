@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://royben.github.io/Resonance/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/getting-started/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/tcp-client-server/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/udp-messaging/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/named-pipes/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/shared-memory/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/rpc/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/signalr/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/webrtc/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/bluetooth/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/usb-serial/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/serialization/</loc></url>
+  <url><loc>https://royben.github.io/Resonance/packages/</loc></url>
+</urlset>
